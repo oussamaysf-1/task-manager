@@ -1,0 +1,15 @@
+[Unit]
+Description=Todo Task Service (Spring Boot)
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+EnvironmentFile=/opt/todo/env-task.env
+WorkingDirectory=/opt/todo
+ExecStart=/usr/bin/java -jar /opt/todo/taskmanager-0.0.1-SNAPSHOT.jar
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
